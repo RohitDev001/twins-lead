@@ -1,0 +1,25 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "framework": "nuxtjs",
+  "buildCommand": "npx nuxi generate",
+  "outputDirectory": ".output/public",
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "https://api.leads.madebytwins.com/api/:path*" },
+    { "source": "/sanctum/:path*", "destination": "https://api.leads.madebytwins.com/sanctum/:path*" },
+    { "source": "/(.*)", "destination": "/200.html" }
+  ],
+  "headers": [
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" },
+        { "key": "Referrer-Policy", "value": "strict-origin-when-cross-origin" },
+        { "key": "X-Frame-Options", "value": "SAMEORIGIN" }
+      ]
+    },
+    {
+      "source": "/api/:path*",
+      "headers": [{ "key": "x-vercel-enable-rewrite-caching", "value": "0" }]
+    }
+  ]
+}
