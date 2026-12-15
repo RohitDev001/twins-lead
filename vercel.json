@@ -4,8 +4,8 @@
   "buildCommand": "npx nuxi generate",
   "outputDirectory": ".output/public",
   "rewrites": [
-    { "source": "/api/:path*", "destination": "https://api.leads.madebytwins.com/api/:path*" },
-    { "source": "/sanctum/:path*", "destination": "https://api.leads.madebytwins.com/sanctum/:path*" },
+    { "source": "/api/:path*", "destination": "https://clients.madebytwins.com/twins-lead-intelligence/public/api/:path*" },
+    { "source": "/sanctum/:path*", "destination": "https://clients.madebytwins.com/twins-lead-intelligence/public/sanctum/:path*" },
     { "source": "/(.*)", "destination": "/200.html" }
   ],
   "headers": [
